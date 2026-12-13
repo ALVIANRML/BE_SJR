@@ -77,7 +77,7 @@ class ItemSeeder extends Seeder
             ],
             [
                 'id_segment' => 1,
-                'id_perusahaan' => 1,
+                'id_perusahaan' => 2,
                 'nama_item' => 'Meditran SX 15W-40',
                 'kemasan' => 'Botol 1 Liter',
                 'jumlah_item' => 75,
@@ -199,7 +199,7 @@ class ItemSeeder extends Seeder
             ],
             [
                 'id_segment' => 2,
-                'id_perusahaan' => 2,
+                'id_perusahaan' => 1,
                 'nama_item' => 'Pertamina Turbine Oil 32',
                 'kemasan' => 'Drum 200 Liter',
                 'jumlah_item' => 4,
@@ -209,7 +209,7 @@ class ItemSeeder extends Seeder
             ],
             [
                 'id_segment' => 2,
-                'id_perusahaan' => 2,
+                'id_perusahaan' => 1,
                 'nama_item' => 'Pertamina Transformer Oil',
                 'kemasan' => 'Drum 200 Liter',
                 'jumlah_item' => 5,
@@ -291,7 +291,7 @@ class ItemSeeder extends Seeder
             ],
             [
                 'id_segment' => 3,
-                'id_perusahaan' => 1,
+                'id_perusahaan' => 2,
                 'nama_item' => 'Enduro Gear SAE 90',
                 'kemasan' => 'Karton 12 Botol',
                 'jumlah_item' => 15,
@@ -301,7 +301,7 @@ class ItemSeeder extends Seeder
             ],
             [
                 'id_segment' => 3,
-                'id_perusahaan' => 1,
+                'id_perusahaan' => 2,
                 'nama_item' => 'Fastron Platinum 0W-40',
                 'kemasan' => 'Karton 12 Botol',
                 'jumlah_item' => 10,
@@ -311,7 +311,7 @@ class ItemSeeder extends Seeder
             ],
             [
                 'id_segment' => 3,
-                'id_perusahaan' => 1,
+                'id_perusahaan' => 2,
                 'nama_item' => 'Enduro Racing 10W-40',
                 'kemasan' => 'Karton 12 Botol',
                 'jumlah_item' => 15,

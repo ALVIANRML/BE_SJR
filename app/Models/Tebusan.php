@@ -13,6 +13,9 @@ class Tebusan extends Model
 
     protected $fillable = [
         'id_kredit_limit',
+        'id_perusahaan',
+        'created_by',
+        'status',
         'nomor_sh',
         'nomor_tebusan',
         'metode_tebusan',
@@ -50,6 +53,15 @@ class Tebusan extends Model
     public function kredit_limit()
     {
         return $this->belongsTo(KreditLimit::class);
+    }
+
+    public function perusahaan()
+    {
+        return $this->belongsTo(Perusahaan::class);
+    }
+    public function users()
+    {
+        return $this->belongsTo(User::class);
     }
 
 public function itemTebusan()

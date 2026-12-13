@@ -37,12 +37,16 @@ class User extends Authenticatable implements JWTSubject
     public function getJWTCustomClaims(): array{
         return[];
     }
-    
+
     protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function tebusan()
+    {
+        return $this->hasMany(Tebusan::class);
     }
 }

@@ -17,6 +17,15 @@ return new class extends Migration
             $table->foreign('id_kredit_limit')
                 ->references('id')
                 ->on('kredit_limit');
+            $table->smallInteger('id_perusahaan')->nullable();
+            $table->foreign('id_perusahaan')
+                ->references('id')
+                ->on('perusahaan');
+            $table->uuid('created_by')->nullable();
+            $table->foreign('created_by')
+                ->references('id')
+                ->on('users');
+            $table->string('status')->nullable();
             $table->string('nomor_sh')->nullable();
             $table->string('nomor_tebusan')->nullable();
             $table->string('metode_tebusan')->nullable();

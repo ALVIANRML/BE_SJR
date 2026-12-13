@@ -43,6 +43,11 @@ Route::middleware('auth:api')->group(function () {
     Route::delete('/delete-perusahaan/{id}', [PerusahaanController::class, 'destroy']);
 
     // item_tebusan
-    Route::post('add-tebusan', [TebusanController::class, 'store']);
+    Route::post('add-tebusan', [TebusanController::class, 'createTebusanDraft']);
+    Route::get('get-tebusan', [TebusanController::class, 'getAllTebusanDraft']);
+    Route::post('update-tebusan/{id}', [TebusanController::class, 'updateTebusan']);
+    Route::get('get-tebusan/{id}', [TebusanController::class, 'getTebusanDraftById']);
+    Route::post('update-draft/{id}',[TebusanController::class, 'updateTebusanDraft']);
+    Route::delete('/delete-tebusan/{id}', [TebusanController::class, 'destroy']);
 
 });
