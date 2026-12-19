@@ -30,6 +30,7 @@ class TebusanController extends Controller
                 'tebusan.status',
                 'tebusan.nomor_sh',
                 'tebusan.nomor_tebusan',
+                'tebusan.metode_tebusan',
                 'tebusan.created_by',
                 'perusahaan.nama as nama_perusahaan',
                 'users.name as nama_user'
@@ -46,6 +47,7 @@ class TebusanController extends Controller
                     'tanggal_tebus' => $first->tanggal_tebus,
                     'nomor_sh' => $first->nomor_sh,
                     'nomor_tebusan' => $first->nomor_tebusan,
+                    'metode_tebusan' => $first->metode_tebusan,
                     'status' => $first->status,
                     'created_by' => $first->created_by,
                     'nama_user' => $first->nama_user,
@@ -94,6 +96,7 @@ public function getTebusanDraftById(string $id)
                 'tebusan.status',
                 'tebusan.nomor_sh',
                 'tebusan.nomor_tebusan',
+                'tebusan.metode_tebusan',
                 'tebusan.created_by',
                 'perusahaan.nama as nama_perusahaan',
                 'users.name as nama_user'
@@ -116,6 +119,7 @@ public function getTebusanDraftById(string $id)
             'tanggal_tebus' => $first->tanggal_tebus,
             'nomor_sh' => $first->nomor_sh,
             'nomor_tebusan' => $first->nomor_tebusan,
+            'metode_tebusan' => $first->metode_tebusan,
             'status' => $first->status,
             'created_by' => $first->created_by,
             'nama_user' => $first->nama_user,
@@ -280,7 +284,10 @@ public function updateTebusanDraft(Request $request, $id)
             ->lockForUpdate()
             ->firstOrFail();
 
-        if ($validated['status'] === 'menunggu_so') {
+        if (
+    $validated['status'] === 'menunggu_so' &&
+    (empty($tebusan->nomor_tebusan) || $tebusan->nomor_tebusan === '-')
+) {
 
             // Ambil data tebusan
             $nomorSH = $tebusan->nomor_sh;
