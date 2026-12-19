@@ -29,6 +29,7 @@ class TebusanController extends Controller
                 'tebusan.tanggal_tebus',
                 'tebusan.status',
                 'tebusan.nomor_sh',
+                'tebusan.nomor_tebusan',
                 'tebusan.created_by',
                 'perusahaan.nama as nama_perusahaan',
                 'users.name as nama_user'
@@ -44,6 +45,7 @@ class TebusanController extends Controller
                     'nama_perusahaan' => $first->nama_perusahaan,
                     'tanggal_tebus' => $first->tanggal_tebus,
                     'nomor_sh' => $first->nomor_sh,
+                    'nomor_tebusan' => $first->nomor_tebusan,
                     'status' => $first->status,
                     'created_by' => $first->created_by,
                     'nama_user' => $first->nama_user,
@@ -91,6 +93,7 @@ public function getTebusanDraftById(string $id)
                 'tebusan.tanggal_tebus',
                 'tebusan.status',
                 'tebusan.nomor_sh',
+                'tebusan.nomor_tebusan',
                 'tebusan.created_by',
                 'perusahaan.nama as nama_perusahaan',
                 'users.name as nama_user'
@@ -112,6 +115,7 @@ public function getTebusanDraftById(string $id)
             'nama_perusahaan' => $first->nama_perusahaan,
             'tanggal_tebus' => $first->tanggal_tebus,
             'nomor_sh' => $first->nomor_sh,
+            'nomor_tebusan' => $first->nomor_tebusan,
             'status' => $first->status,
             'created_by' => $first->created_by,
             'nama_user' => $first->nama_user,
@@ -276,7 +280,7 @@ public function updateTebusanDraft(Request $request, $id)
             ->lockForUpdate()
             ->firstOrFail();
 
-        if ($validated['status'] === 'approve') {
+        if ($validated['status'] === 'menunggu_so') {
 
             // Ambil data tebusan
             $nomorSH = $tebusan->nomor_sh;
@@ -330,7 +334,7 @@ public function updateTebusanDraft(Request $request, $id)
             // 4. Cari nomor urut terakhir pada tahun yang sama
             $prefix = "%/{$tahun}";
 
-            $lastTebusan = Tebusan::where('status', 'approve')
+            $lastTebusan = Tebusan::where('status', 'menunggu_so')
     ->where('id', '!=', $tebusan->id)
     ->whereNotNull('nomor_tebusan')
     ->where('nomor_tebusan', 'like', "%/{$tahun}")

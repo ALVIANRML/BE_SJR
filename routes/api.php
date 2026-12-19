@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\KreditLimitController;
+use App\Http\Controllers\PdfController;
 use App\Http\Controllers\PerusahaanController;
 use App\Http\Controllers\SegmentController;
 use App\Http\Controllers\TebusanController;
@@ -49,5 +50,10 @@ Route::middleware('auth:api')->group(function () {
     Route::get('get-tebusan/{id}', [TebusanController::class, 'getTebusanDraftById']);
     Route::post('update-draft/{id}',[TebusanController::class, 'updateTebusanDraft']);
     Route::delete('/delete-tebusan/{id}', [TebusanController::class, 'destroy']);
+
+    Route::post('/tebusan/upload-form-tebusan/{id}', [PdfController::class, 'updateFormTebusan']);
+    Route::post('/tebusan/upload-form-so/{id}', [PdfController::class, 'updateFormSO']);
+    Route::post('/tebusan/upload-form-qt/{id}', [PdfController::class, 'updateFormQT']);
+    Route::post('/tebusan/upload-form-bukti-pembayaran/{id}', [PdfController::class, 'updateBuktiPembayaran']);
 
 });
